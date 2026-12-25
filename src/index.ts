@@ -1,11 +1,5 @@
-import { QdrantClient } from "@qdrant/js-client-rest";
-import "dotenv/config";
+import client from "./qdranrtclient.ts";
 
-
-const client = new QdrantClient({
-    url: process.env.qdrant_url ,
-    apiKey:process.env.qdrant_api_key,
-})
 
 
 await client.createCollection("items", {
