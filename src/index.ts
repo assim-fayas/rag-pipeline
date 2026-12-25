@@ -1,9 +1,11 @@
 import { QdrantClient } from "@qdrant/js-client-rest";
+import "dotenv/config";
+
 
 const client = new QdrantClient({
     url: process.env.qdrant_url ,
     apiKey:process.env.qdrant_api_key,
-});
+})
 
 
 await client.createCollection("items", {
@@ -45,11 +47,14 @@ const menuItems = [
     ["Coconut Shrimp", "Jumbo shrimp breaded in shredded coconut served with sweet chili sauce", "$14.25", "Seafood Appetizers"],
 ];
 
+const modelName = process.env.model_name;
+
+
 const points = menuItems.map((menuItem, idx) => ({
     id: idx,
     vector: {
         text: `${menuItem[0]} ${menuItem[1]}`,
-        model: "sentence-transformers/all-MiniLM-L6-v2",
+        model: modelName || "text-embedding-3-small",
     },
     payload: {
         item_name: menuItem[0],

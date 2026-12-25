@@ -9,8 +9,10 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
+  "start": "tsc && node dist/index.js",
   "dependencies": {
-    "@qdrant/js-client-rest": "^1.21.0"
+    "@qdrant/js-client-rest": "^1.21.0",
+    "dotenv": "^18.0.10"
   },
   "devDependencies": {
     "@types/node": "^26.6.12"
