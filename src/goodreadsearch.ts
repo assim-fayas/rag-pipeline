@@ -1,6 +1,6 @@
 import client from "./qdranrtclient.ts";
 
-const queryText = "veg curry";
+const queryText = "what is the meaning of life?";
 
 const results = await client.query("quotes", {
     query: {

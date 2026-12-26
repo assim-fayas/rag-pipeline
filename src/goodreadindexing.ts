@@ -4016,6 +4016,7 @@ const modelName = process.env.model_name;
 
 const points = quotes.map((quotes, idx) => ({
     id: idx,
+   
     vector: {
         text: `${quotes[0]} ${quotes[1]}`,
         model: modelName || "text-embedding-3-small",
@@ -4026,4 +4027,5 @@ const points = quotes.map((quotes, idx) => ({
     },
 }));
 
-await client.upsert("items", { points });
+
+await client.upsert("quotes", { points });
